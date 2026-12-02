@@ -36,7 +36,7 @@ A Python command that a person or an agent runs has hyphens between the words of
 - Agent entry points. Agents (Claude Code) run in sandboxed environments without venv. `.sh`/`.ps1` thin pairs activate the venv and call `python <script>.py` immediately. No logic beyond venv activation and arg passthrough lives in these files. Each is natively written for its platform (`.sh` for macOS/Linux, `.ps1` for Windows); neither delegates to the other. A `.ps1` whose body invokes `bash.exe` on the sibling `.sh` is not allowed.
 - Bootstrap scripts. Scripts that create the Python environment itself (e.g., `bootstrap-venv.sh` on a prod server). Python/venv does not exist yet, so shell is the only option. `.sh` only because bootstrapping targets Linux.
 
-All `.py` scripts require tests with a goal of 100% coverage. Mock external boundaries (`subprocess.run`, `subprocess.Popen`, file I/O, network calls, `input()` prompts) and test argument parsing, logic flow, and error handling paths.
+The production app's `.py` files have tests with 100% coverage, and a script or utility has tests only when its logic is more than trivial.
 
 ### Agent wrapper naming convention
 
