@@ -394,3 +394,11 @@ import os
           # does not write title or description to avoid clobbering concurrent metadata writes
           await self._session.execute(...)
   ```
+
+
+
+## Testing
+
+- Use temporary directories for filesystem tests and explicitly direct tested operations to those directories.
+- Use fixture teardown or cleanup facilities to restore patched module attributes and environment variables after each test.
+- Use disposable databases to test behavior that depends on database semantics.

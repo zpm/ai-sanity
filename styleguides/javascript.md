@@ -362,3 +362,12 @@ try {
     console.warn("email failed:", err);
 }
 ```
+
+
+
+## Testing
+
+- Prefer accessible roles and names for UI locators.
+- Await observable completion for asynchronous UI behavior.
+- Use browser tests for critical flows whose correctness depends on browser behavior or application wiring.
+- Limit snapshots to small, deterministic outputs whose exact content matters.

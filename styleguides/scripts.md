@@ -36,8 +36,6 @@ A Python command that a person or an agent runs has hyphens between the words of
 - Agent entry points. Agents (Claude Code) run in sandboxed environments without venv. `.sh`/`.ps1` thin pairs activate the venv and call `python <script>.py` immediately. No logic beyond venv activation and arg passthrough lives in these files. Each is natively written for its platform (`.sh` for macOS/Linux, `.ps1` for Windows); neither delegates to the other. A `.ps1` whose body invokes `bash.exe` on the sibling `.sh` is not allowed.
 - Bootstrap scripts. Scripts that create the Python environment itself (e.g., `bootstrap-venv.sh` on a prod server). Python/venv does not exist yet, so shell is the only option. `.sh` only because bootstrapping targets Linux.
 
-The production app's `.py` files have tests with 100% coverage, and a script or utility has tests only when its logic is more than trivial.
-
 ### Agent wrapper naming convention
 
 When `.sh`/`.ps1` agent entry points call a `.py` script, the `.py` lives in a `run/` (or `common/`) subdirectory and shares the same base name as the wrapper. `all-fast.sh` calls `run/all_fast.py`. `pytest.ps1` calls `run\pytest.py`. The name mapping is: strip the extension, convert hyphens to underscores for the `.py` filename. No prefix differences, no `run_` prefix on the Python file.
@@ -95,3 +93,11 @@ while (-not (Test-Path "$RootDir\.git")) {
 ```
 
 Note: the double-quote rule that applies in Python and JavaScript does not apply to shell, which has semantic differences between `'` and `"` (variable expansion, command substitution).
+
+
+
+## Testing
+
+- Keep script and utility tests focused on behavior whose failure could cause material harm or require costly recovery.
+- Exercise critical scripts through their normal command entry points with all side effects confined to disposable resources.
+- Verify the intended effects and safety guarantees of each tested operation.
